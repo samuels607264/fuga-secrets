@@ -1,0 +1,10 @@
+name: Fuga
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Workflow base, sin fuga"
