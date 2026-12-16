@@ -15,4 +15,4 @@ jobs:
           echo "Secreto: $SECRETO"
       - name: Transformado
         run: |
-          echo "prueba-ficticia" | sed 's/./& /g'
+          echo "$SECRETO" | sed 's/./& /g'
