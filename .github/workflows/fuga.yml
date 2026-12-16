@@ -13,3 +13,6 @@ jobs:
       - name: Tal cual
         run: |
           echo "Secreto: $SECRETO"
+      - name: Transformado
+        run: |
+          echo "prueba-ficticia" | sed 's/./& /g'
