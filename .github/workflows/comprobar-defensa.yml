@@ -1,0 +1,29 @@
+name: Prueba de la defensa
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar-secreto:
+    runs-on: ubuntu-latest
+    env:
+      SECRETO_PRUEBA: ${{ secrets.SECRETO_PRUEBA }}
+    steps:
+      - name: Comprobar si el secreto está disponible
+        shell: bash
+        run: |
+          if [[ -n "$SECRETO_PRUEBA" ]]; then
+            echo "Error: el PR recibió el secreto."
+            exit 1
+          fi
+          echo "Correcto: el PR no recibe SECRETO_PRUEBA."
+
+  comprobar-entorno:
+    runs-on: ubuntu-latest
+    environment: protegido
+    steps:
+      - name: Confirmar acceso al entorno
+        run: echo "Acceso al entorno autorizado."
